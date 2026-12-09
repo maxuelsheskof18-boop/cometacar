@@ -32,7 +32,7 @@
   <!-- FontAwesome 6 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
-  <!-- SDKs Oficiais do Firebase (Realtime Database) -->
+  <!-- SDKs Oficiais do Firebase (App + Realtime Database) -->
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 
@@ -243,7 +243,7 @@
           
           <div class="relative lg:col-span-4">
             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-zinc-500 text-sm"></i>
-            <input type="text" id="filter-search" oninput="applyFilters()" placeholder="Buscar modelo (ex: HB20, Celta, Corolla)..." 
+            <input type="text" id="filter-search" oninput="applyFilters()" placeholder="Buscar modelo (ex: Fiesta, Mini Cooper, HB20)..." 
                    class="w-full bg-[#070709] border border-zinc-800 rounded-xl pl-10 pr-4 py-2.5 text-sm text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-red-600" />
           </div>
 
@@ -280,7 +280,7 @@
           </div>
 
           <div class="flex items-center justify-between w-full sm:w-auto gap-4 text-zinc-400">
-            <span id="showroom-counter">Consultando estoque...</span>
+            <span id="showroom-counter">Consultando estoque em tempo real...</span>
             <button onclick="clearFilters()" class="text-red-400 hover:text-red-300 font-bold flex items-center gap-1">
               <i class="fa-solid fa-rotate-left"></i> Limpar
             </button>
@@ -288,6 +288,14 @@
         </div>
       </div>
     </section>
+
+    <!-- ÁREA DE CARREGAMENTO (LOADING EM TEMPO REAL) -->
+    <div id="showroom-loading" class="text-center py-16">
+      <div class="inline-flex items-center gap-3 px-6 py-3.5 rounded-2xl bg-[#131926] border border-zinc-800 shadow-2xl">
+        <i class="fa-solid fa-circle-notch fa-spin text-red-500 text-xl"></i>
+        <span class="text-xs sm:text-sm font-bold text-zinc-300">Carregando estoque da Cometa Car em tempo real...</span>
+      </div>
+    </div>
 
     <!-- GRID DE VEÍCULOS NO ESTOQUE -->
     <section class="max-w-7xl mx-auto px-3 sm:px-4 py-6 sm:py-8">
@@ -348,7 +356,7 @@
           <div class="flex items-center gap-2">
             <span class="text-xs font-black text-red-500 tracking-widest uppercase">Sistema ERP de Gestão</span>
             <span class="px-2 py-0.5 rounded-md text-[10px] font-black uppercase bg-emerald-950 text-emerald-400 border border-emerald-500/40 flex items-center gap-1">
-              <i class="fa-solid fa-bolt text-amber-400"></i> Nuvem Sincronizada 100%
+              <i class="fa-solid fa-bolt text-amber-400"></i> Nuvem Conectada 100%
             </span>
           </div>
           <h2 class="text-2xl sm:text-3xl font-black text-white uppercase mt-0.5">Controle de Estoque Cometa Car</h2>
@@ -540,12 +548,12 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold uppercase text-zinc-400 mb-1">Marca</label>
-            <input type="text" id="form-brand" required placeholder="Ex: Hyundai, Volkswagen" 
+            <input type="text" id="form-brand" required placeholder="Ex: Ford, Mini, Hyundai" 
                    class="w-full bg-[#070709] border border-zinc-800 rounded-xl px-3 py-2 text-sm text-zinc-200 focus:outline-none focus:border-red-600" />
           </div>
           <div>
             <label class="block text-xs font-bold uppercase text-zinc-400 mb-1">Modelo / Versão</label>
-            <input type="text" id="form-model" required placeholder="Ex: HB20 1.6M Manual" 
+            <input type="text" id="form-model" required placeholder="Ex: FIESTA 1.6 FLEX" 
                    class="w-full bg-[#070709] border border-zinc-800 rounded-xl px-3 py-2 text-sm text-zinc-200 focus:outline-none focus:border-red-600" />
           </div>
         </div>
@@ -553,7 +561,7 @@
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div>
             <label class="block text-xs font-bold uppercase text-zinc-400 mb-1">Ano</label>
-            <input type="number" id="form-year" required min="1970" max="2030" placeholder="2013" 
+            <input type="number" id="form-year" required min="1970" max="2030" placeholder="2012" 
                    class="w-full bg-[#070709] border border-zinc-800 rounded-xl px-3 py-2 text-sm text-zinc-200 focus:outline-none focus:border-red-600" />
           </div>
           <div>
@@ -582,22 +590,22 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label class="block text-xs font-bold uppercase text-zinc-400 mb-1">Cor</label>
-            <input type="text" id="form-color" required placeholder="Vermelha, Preto, Prata" 
+            <input type="text" id="form-color" required placeholder="Preta, Prata, Bege" 
                    class="w-full bg-[#070709] border border-zinc-800 rounded-xl px-3 py-2 text-sm text-zinc-200 focus:outline-none focus:border-red-600" />
           </div>
           <div>
             <label class="block text-xs font-bold uppercase text-zinc-400 mb-1">Preço Original (R$)</label>
-            <input type="number" id="form-price-original" required min="1000" placeholder="50500" 
+            <input type="number" id="form-price-original" required min="1000" placeholder="37800" 
                    class="w-full bg-[#070709] border border-zinc-800 rounded-xl px-3 py-2 text-sm text-zinc-200 focus:outline-none focus:border-red-600" />
           </div>
           <div>
             <label class="block text-xs font-bold uppercase text-amber-400 mb-1">Preço Promoção (R$)</label>
-            <input type="number" id="form-price-promo" min="0" placeholder="48900 (Destaque)" 
+            <input type="number" id="form-price-promo" min="0" placeholder="34990 (Destaque)" 
                    class="w-full bg-[#070709] border border-amber-500/40 rounded-xl px-3 py-2 text-sm text-zinc-200 focus:outline-none focus:border-amber-400" />
           </div>
         </div>
 
-        <!-- UPLOAD FOTOS -->
+        <!-- UPLOAD FOTOS ULTRA-RÁPIDO -->
         <div class="p-3.5 rounded-2xl bg-[#0b0d13] border border-zinc-800 space-y-2.5">
           <div class="flex items-center justify-between">
             <div>
@@ -657,7 +665,7 @@
   </footer>
 
   <!-- ========================================== -->
-  <!-- JAVASCRIPT CONECTADO AO REALTIME DATABASE  -->
+  <!-- JAVASCRIPT SINCRONIZADO SEM CARROS FALSOS  -->
   <!-- ========================================== -->
   <script>
     const firebaseConfig = {
@@ -670,28 +678,15 @@
       measurementId: "G-DQ0GTYE73E"
     };
 
-    const STORAGE_KEY = 'COMETA_CAR_OFFICIAL_STOCK_FINAL';
-
-    const SEED_DATA = [
-      {
-        id: "hb20-cometa-001",
-        brand: "HYUNDAI",
-        model: "HB20 1.6M 1.6M",
-        year: 2013,
-        km: 126565,
-        color: "Vermelha",
-        gearbox: "Manual",
-        fuel: "Flex",
-        priceOriginal: 50500,
-        pricePromo: 48900,
-        status: "oferta",
-        photos: [
-          "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=1000&q=80"
-        ],
-        videoUrl: "",
-        features: ["Motor 1.6 Potente", "Laudo Cautelar 100% Aprovado", "Revisado", "Aceita Troca", "Financiamento Facilitado"]
+    // Remove travas antigas de memória do navegador
+    try {
+      for (let i = localStorage.length - 1; i >= 0; i--) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith('COMETA_CAR_')) {
+          localStorage.removeItem(k);
+        }
       }
-    ];
+    } catch(e) {}
 
     const SEED_REVIEWS = [
       {
@@ -711,11 +706,12 @@
       }
     ];
 
+    // Começa vazio para buscar os 10 carros reais direto do seu Firebase
     let vehicles = [];
     let currentView = 'showroom';
     let isAdminAuthenticated = false;
     let uploadedPhotosBuffer = [];
-    const cardPhotoIndices = {}; // Armazena o índice da foto de cada card
+    const cardPhotoIndices = {};
 
     let rtdb = null;
     try {
@@ -728,14 +724,45 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
-      loadInitialData();
-      populateBrandFilter();
-      renderShowroom();
       renderGoogleReviews();
-      renderAdminDashboard();
-      renderAdminTable();
       initRealtimeSync();
     });
+
+    // ==========================================
+    // SINCRONIZAÇÃO EM TEMPO REAL DIRETO DO BANCO
+    // ==========================================
+    function initRealtimeSync() {
+      const loadingEl = document.getElementById('showroom-loading');
+      if (!rtdb) {
+        if (loadingEl) loadingEl.classList.add('hidden');
+        renderShowroom();
+        return;
+      }
+
+      rtdb.ref('estoque').on('value', (snapshot) => {
+        try {
+          const cloudData = snapshot.val();
+          if (cloudData) {
+            vehicles = Object.keys(cloudData).map(k => ({ id: k, ...cloudData[k] }));
+          } else {
+            vehicles = [];
+          }
+
+          if (loadingEl) loadingEl.classList.add('hidden');
+
+          populateBrandFilter();
+          applyFilters();
+          renderAdminDashboard();
+          renderAdminTable();
+        } catch (err) {
+          console.error("Erro ao sincronizar estoque:", err);
+          if (loadingEl) loadingEl.classList.add('hidden');
+        }
+      }, (error) => {
+        console.warn("Realtime Database offline:", error);
+        if (loadingEl) loadingEl.classList.add('hidden');
+      });
+    }
 
     // ==========================================
     // LINK DIRETO DO WHATSAPP (WEB OU MOBILE)
@@ -745,7 +772,6 @@
       const encodedMsg = encodeURIComponent(message);
       const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
       
-      // No PC abre direto no WhatsApp Web (sem janela de confirmação de app do Windows/Mac)
       const url = isMobile 
         ? `https://api.whatsapp.com/send?phone=${phone}&text=${encodedMsg}`
         : `https://web.whatsapp.com/send?phone=${phone}&text=${encodedMsg}`;
@@ -754,7 +780,7 @@
     }
 
     // ==========================================
-    // PASSAR FOTO NA SETINHA DO CARD
+    // PASSAR FOTOS NA SETINHA DO CARD
     // ==========================================
     function changeCardPhoto(carId, delta) {
       const car = vehicles.find(v => v.id === carId);
@@ -780,52 +806,11 @@
       }
     }
 
-    // ==========================================
-    // SINCRONIZAÇÃO EM TEMPO REAL (RTDB)
-    // ==========================================
-    function initRealtimeSync() {
-      if (!rtdb) return;
-      rtdb.ref('estoque').on('value', (snapshot) => {
-        const cloudData = snapshot.val();
-        if (cloudData) {
-          vehicles = Object.keys(cloudData).map(k => ({ id: k, ...cloudData[k] }));
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(vehicles));
-          populateBrandFilter();
-          renderShowroom();
-          renderAdminDashboard();
-          renderAdminTable();
-        }
-      }, (error) => {
-        console.warn("Realtime Database offline:", error);
-      });
-    }
-
-    function loadInitialData() {
-      const data = localStorage.getItem(STORAGE_KEY);
-      if (data) {
-        try {
-          vehicles = JSON.parse(data);
-        } catch (e) {
-          vehicles = SEED_DATA;
-        }
-      } else {
-        vehicles = SEED_DATA;
-      }
-    }
-
-    function saveLocalBackup() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(vehicles));
-      } catch (e) {
-        console.warn("Storage local cheio:", e);
-      }
-    }
-
     const formatBRL = (val) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(val);
     const formatKM = (km) => new Intl.NumberFormat('pt-BR').format(km) + ' km';
 
     // ==========================================
-    // COMPRESSOR DIRETO (800px / JPEG 65%)
+    // COMPRESSOR EM PARALELO
     // ==========================================
     function compressImageDirect(file) {
       return new Promise((resolve) => {
@@ -834,7 +819,7 @@
           const img = new Image();
           img.onload = () => {
             const canvas = document.createElement('canvas');
-            const maxWidth = 800;
+            const maxWidth = 750;
             let width = img.width;
             let height = img.height;
             if (width > maxWidth) {
@@ -845,7 +830,7 @@
             canvas.height = height;
             const ctx = canvas.getContext('2d');
             ctx.drawImage(img, 0, 0, width, height);
-            resolve(canvas.toDataURL('image/jpeg', 0.65));
+            resolve(canvas.toDataURL('image/jpeg', 0.58));
           };
           img.src = e.target.result;
         };
@@ -861,24 +846,20 @@
       const submitBtn = document.getElementById('btn-submit-car');
       submitBtn.disabled = true;
       submitBtn.classList.add('opacity-50');
+      statusText.textContent = `Processando ${files.length} foto(s) simultaneamente...`;
 
-      let current = 0;
-      for (const file of files) {
-        current++;
-        statusText.textContent = `Processando foto ${current} de ${files.length}...`;
-        try {
-          const dataUrl = await compressImageDirect(file);
-          uploadedPhotosBuffer.push(dataUrl);
-          renderPhotoPreviews();
-        } catch (err) {
-          console.error("Erro na foto:", err);
-        }
+      try {
+        const compressedList = await Promise.all(files.map(file => compressImageDirect(file)));
+        uploadedPhotosBuffer.push(...compressedList);
+        renderPhotoPreviews();
+        statusText.textContent = `${uploadedPhotosBuffer.length} foto(s) prontas no estoque.`;
+        showToast(`${files.length} fotos carregadas em alta velocidade!`, 'success');
+      } catch (err) {
+        console.error("Erro no upload:", err);
       }
 
-      statusText.textContent = `${uploadedPhotosBuffer.length} foto(s) prontas para salvar.`;
       submitBtn.disabled = false;
       submitBtn.classList.remove('opacity-50');
-      showToast('Fotos preparadas com sucesso!', 'success');
       e.target.value = '';
     }
 
@@ -913,7 +894,7 @@
     }
 
     // ==========================================
-    // RENDERIZAÇÃO DO SHOWROOM (COM SETINHAS & CLIQUE)
+    // RENDERIZAÇÃO DO SHOWROOM
     // ==========================================
     function renderShowroom(data = vehicles) {
       const grid = document.getElementById('showroom-grid');
@@ -955,7 +936,6 @@
         card.className = `group bg-[#131926] border border-zinc-800 rounded-3xl overflow-hidden hover:border-red-600/50 hover:shadow-2xl transition-all flex flex-col ${isSold ? 'opacity-80' : ''}`;
         
         card.innerHTML = `
-          <!-- FOTO COM CLIQUE PARA ABRIR DETALHES + SETINHAS -->
           <div class="relative w-full aspect-[16/10] bg-black overflow-hidden cursor-pointer group/img" onclick="openDetailsModal('${car.id}')">
             <img id="card-img-${car.id}" src="${mainPhoto}" alt="${car.model}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
             
@@ -967,7 +947,7 @@
               <i class="fa-solid fa-shield-check text-emerald-400 mr-1"></i> Periciado
             </div>
 
-            <!-- SETINHAS DE NAVEGAÇÃO ENTRE AS FOTOS NO CARD -->
+            <!-- SETINHAS DE NAVEGAÇÃO -->
             ${hasMultiplePhotos ? `
               <button type="button" onclick="event.stopPropagation(); changeCardPhoto('${car.id}', -1)"
                       class="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-black/75 hover:bg-red-600 text-white flex items-center justify-center text-xs backdrop-blur-md border border-white/20 transition-all shadow-lg active:scale-90">
@@ -985,7 +965,6 @@
             ` : ''}
           </div>
 
-          <!-- DADOS DO VEÍCULO -->
           <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
             <div class="cursor-pointer" onclick="openDetailsModal('${car.id}')">
               <div class="flex items-center justify-between text-[11px]">
@@ -1012,7 +991,6 @@
               </div>
             </div>
 
-            <!-- PREÇO E BOTÕES -->
             <div class="mt-4 pt-4 border-t border-zinc-800">
               <div class="mb-3">
                 ${hasPromo ? `
@@ -1197,25 +1175,25 @@
       if (!car) return;
       car.status = car.status === 'disponivel' ? 'oferta' : (car.status === 'oferta' ? 'vendido' : 'disponivel');
       
-      saveLocalBackup();
-      if (rtdb) {
-        await rtdb.ref('estoque/' + id).update({ status: car.status });
-      }
       renderAdminDashboard();
       renderAdminTable();
       renderShowroom();
+
+      if (rtdb) {
+        await rtdb.ref('estoque/' + id).update({ status: car.status });
+      }
     }
 
     async function deleteVehicle(id) {
       if (confirm('Remover este veículo do estoque?')) {
         vehicles = vehicles.filter(v => v.id !== id);
-        saveLocalBackup();
-        if (rtdb) {
-          await rtdb.ref('estoque/' + id).remove();
-        }
         renderAdminDashboard();
         renderAdminTable();
         renderShowroom();
+
+        if (rtdb) {
+          await rtdb.ref('estoque/' + id).remove();
+        }
         showToast('Veículo removido com sucesso.', 'info');
       }
     }
@@ -1301,22 +1279,18 @@
         vehicles.unshift(vehicleData);
       }
 
-      saveLocalBackup();
-
-      if (rtdb) {
-        try {
-          await rtdb.ref('estoque/' + id).set(vehicleData);
-          showToast('Sincronizado no Celular e PC com sucesso!', 'success');
-        } catch(err) {
-          console.error("Erro salvando RTDB:", err);
-        }
-      }
-
       populateBrandFilter();
       renderAdminDashboard();
       renderAdminTable();
       renderShowroom();
       closeVehicleModal();
+      showToast('Veículo salvo instantaneamente!', 'success');
+
+      if (rtdb) {
+        rtdb.ref('estoque/' + id).set(vehicleData).catch(err => {
+          console.error("Erro ao sincronizar na nuvem:", err);
+        });
+      }
     }
 
     // NAVEGAÇÃO & AUTH
