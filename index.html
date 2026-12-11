@@ -202,7 +202,7 @@
       </div>
     </section>
 
-    <!-- HERO BANNER -->
+    <!-- HERO BANNER (ATUALIZADO SEM O "EM") -->
     <section class="relative bg-gradient-to-b from-[#11141c] via-[#090b10] to-[#070709] py-8 sm:py-14 px-4 border-b border-zinc-800/80">
       <div class="max-w-7xl mx-auto">
         <div class="chrome-border rounded-2xl sm:rounded-3xl p-5 sm:p-12 bg-gradient-to-br from-[#161d2b] via-[#0d1017] to-[#070709] relative overflow-hidden shadow-2xl">
@@ -211,9 +211,10 @@
               <i class="fa-solid fa-certificate text-red-500"></i> COMETA CAR • REALIZANDO SONHOS E CONSTRUINDO HISTÓRIAS
             </div>
 
+            <!-- TÍTULO ATUALIZADO: "A LOJA DA CONFUSÃO" / "PREÇO BAIXO & PROCEDÊNCIA" -->
             <h1 class="text-2xl sm:text-5xl lg:text-6xl font-black tracking-tight uppercase leading-[1.15]">
               <span class="text-white block">A LOJA DA CONFUSÃO</span>
-              <span class="fire-text block">EM PREÇO BAIXO & PROCEDÊNCIA</span>
+              <span class="fire-text block">PREÇO BAIXO & PROCEDÊNCIA</span>
             </h1>
 
             <p class="text-zinc-300 text-xs sm:text-base leading-relaxed max-w-2xl">
@@ -289,7 +290,7 @@
       </div>
     </section>
 
-    <!-- ÁREA DE CARREGAMENTO (LOADING EM TEMPO REAL) -->
+    <!-- LOADING EM TEMPO REAL -->
     <div id="showroom-loading" class="text-center py-16">
       <div class="inline-flex items-center gap-3 px-6 py-3.5 rounded-2xl bg-[#131926] border border-zinc-800 shadow-2xl">
         <i class="fa-solid fa-circle-notch fa-spin text-red-500 text-xl"></i>
@@ -1199,7 +1200,7 @@
     }
 
     // ==========================================
-    // FORMULÁRIO (SALVA DIRETO NO REALTIME DATABASE)
+    // FORMULÁRIO (SALVAMENTO INSTANTÂNEO)
     // ==========================================
     function openVehicleModal() {
       document.getElementById('vehicle-form').reset();
@@ -1243,7 +1244,7 @@
       document.getElementById('modal-vehicle-form').classList.add('flex');
     }
 
-    async function handleVehicleFormSubmit(e) {
+    function handleVehicleFormSubmit(e) {
       e.preventDefault();
       const id = document.getElementById('form-id').value || 'car-' + Date.now();
       const origPrice = parseFloat(document.getElementById('form-price-original').value);
